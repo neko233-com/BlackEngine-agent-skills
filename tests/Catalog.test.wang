@@ -1,0 +1,59 @@
+import fs;
+import "../src/Util.wang" as util;
+import "../src/Catalog.wang" as cat;
+
+@Version("1")
+
+fn WriteSkill(dir: string, name: string, desc: string, body: string) {
+    fs.mkdir_all(dir);
+    let text = "---\nname: " + name + "\ndescription: " + desc + "\nlicense: MIT\n---\n\n" + body;
+    fs.write_text(dir + "/SKILL.md", text);
+}
+
+@Test
+fn ValidatesSingleSkillFolder() {
+    fs.grant("delete");
+    let root = fs.temp_dir("skill-valid");
+    let good = root + "/demo-skill";
+    WriteSkill(good, "demo-skill", "A demo skill used when testing validation.", "# Demo Skill\n\nBody.\n");
+    let ok = cat.ValidateSingle(good);
+    Assert(ok.ok);
+    AssertEq(ok.errors.Len(), 0);
+
+    let badName = root + "/bad-name";
+    WriteSkill(badName, "other-name", "Mismatched name.", "# Bad\n");
+    let r1 = cat.ValidateSingle(badName);
+    Assert(!r1.ok);
+    Assert(r1.errors.Len() > 0);
+
+    let longDesc = root + "/long-desc";
+    var big = "";
+    var i: int32 = 0;
+    while (i < 1030) { big = big + "a"; i += 1; }
+    WriteSkill(longDesc, "long-desc", big, "# Long\n");
+    let r2 = cat.ValidateSingle(longDesc);
+    Assert(!r2.ok);
+
+    let brokenLink = root + "/broken-link";
+    WriteSkill(brokenLink, "broken-link", "Has a broken link.", "# Broken\n\nSee [missing](references/nope.md).\n");
+    let r3 = cat.ValidateSingle(brokenLink);
+    Assert(!r3.ok);
+
+    let escaping = root + "/escaping";
+    WriteSkill(escaping, "escaping", "Has an escaping link.", "# Esc\n\nSee [docs](../../docs/a.md).\n");
+    let r4 = cat.ValidateSingle(escaping);
+    Assert(!r4.ok);
+    fs.remove_all(root);
+}
+
+@Test
+fn FrontmatterRequiredFields() {
+    fs.grant("delete");
+    let root = fs.temp_dir("skill-front");
+    let d = root + "/no-desc";
+    fs.mkdir_all(d);
+    fs.write_text(d + "/SKILL.md", "---\nname: no-desc\n---\n# X\n");
+    let r = cat.ValidateSingle(d);
+    Assert(!r.ok);
+    fs.remove_all(root);
+}
