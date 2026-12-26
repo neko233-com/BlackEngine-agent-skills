@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-12-26
+
+- 更新 Web 与 Android 技能：GPU 项目通过 Wang Wasm C ABI v2 保留逐帧 VM 状态；Android 使用离线 WebView APK，当前限制为调试签名且不支持 AAB。
+- 补充 macOS BlueStacks Air 验收范围：核对 APK 内资源与网络权限、首帧绘制、返回键暂停、点按恢复并保存证据；不把基础启动验收写成完整玩法覆盖。
+
 ## 0.1.0 — 2026-12-26
 
 - 建立 BlackEngine 官方 Agent Skills 模块（开放 Agent Skills 规范，`SKILL.md` + `references/assets/scripts`）。

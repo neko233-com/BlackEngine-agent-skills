@@ -49,7 +49,7 @@ try {
     $godot = Invoke-Cli @('list', '--packs', 'godot-prompter')
     Assert-True ($godot.skillCount -eq 59) "godot pack count: $($godot.skillCount)"
     $ver = Invoke-Cli @('version')
-    Assert-True ($ver.version -eq '0.1.0') 'version'
+    Assert-True ($ver.version -eq '0.1.1') 'version'
     $ens = Invoke-Cli @('ensure', '--offline')
     Assert-True ($ens.ok -and $ens.schema -eq 'blackengine.agent-skills-ensure/1') 'ensure offline'
     $passed += 4
