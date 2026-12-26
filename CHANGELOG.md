@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-26
+
+- 精确说明 BlueStacks Air 验收的 pause/resume 边界：仅配置 `player-position` HUD 的项目运行 Back 暂停与点按恢复；无 HUD 时记录为未测并保留 Android 默认 Back 行为。
+
 ## 0.1.1 — 2026-12-26
 
 - 更新 Web 与 Android 技能：GPU 项目通过 Wang Wasm C ABI v2 保留逐帧 VM 状态；Android 使用离线 WebView APK，当前限制为调试签名且不支持 AAB。
