@@ -1,0 +1,10 @@
+# build outputs / local test sandboxes
+/build/
+/.wang-tmp/
+.wang-tmp/
+.DS_Store
+node_modules/
+*.tmp
+*.log
+.idea/
+.vscode/
