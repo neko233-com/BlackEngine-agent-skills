@@ -7,26 +7,26 @@ import "../src/Util.wang" as util;
 @Test
 fn MatchesSkillsCliTestVectors() {
     fs.grant("delete");
-    let d = fs.temp_dir("hash-vector");
+    const d = fs.temp_dir("hash-vector");
     fs.mkdir_all(d);
-    let empty = hash.HashDirectory(d);
+    const empty = hash.HashDirectory(d);
     Assert(empty.ok);
     AssertEq(empty.hash, "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
 
     fs.write_text(d + "/SKILL.md", "# hi\n");
-    let one = hash.HashDirectory(d);
+    const one = hash.HashDirectory(d);
     Assert(one.ok);
     AssertEq(one.hash, "93c36952d8843b33e68ae970ebabcc03e1687c9bb0dd1ecaf357060318952f55");
 
     // CRLF text normalizes to LF -> same hash.
     fs.write_text(d + "/SKILL.md", "# hi\r\n");
-    let crlf = hash.HashDirectory(d);
+    const crlf = hash.HashDirectory(d);
     AssertEq(crlf.hash, "93c36952d8843b33e68ae970ebabcc03e1687c9bb0dd1ecaf357060318952f55");
 
     fs.write_text(d + "/SKILL.md", "a\n");
     fs.mkdir_all(d + "/docs");
     fs.write_text(d + "/docs/b.md", "b\n");
-    let two = hash.HashDirectory(d);
+    const two = hash.HashDirectory(d);
     AssertEq(two.hash, "b22c4d22aa319d2924312fa18fcbfedc88fa89c74dbd8f298c683e1caf7b7f24");
     AssertEq(two.files, 2);
 
@@ -34,7 +34,7 @@ fn MatchesSkillsCliTestVectors() {
     fs.write_text(d + "/metadata.json", "ignored");
     fs.mkdir_all(d + "/__pycache__");
     fs.write_text(d + "/__pycache__/x.pyc", "ignored");
-    let skipped = hash.HashDirectory(d);
+    const skipped = hash.HashDirectory(d);
     AssertEq(skipped.hash, "b22c4d22aa319d2924312fa18fcbfedc88fa89c74dbd8f298c683e1caf7b7f24");
 
     fs.remove_all(d);
@@ -42,14 +42,14 @@ fn MatchesSkillsCliTestVectors() {
 
 @Test
 fn FrontmatterHandlesFoldedDescriptions() {
-    let text = "---\nname: demo-skill\ndescription: >\n  first line\n  second line\nlicense: MIT\n---\n\n# Demo Skill\n\nBody.\n";
-    let f = util.ParseFrontText(text, 100);
+    const text = "---\nname: demo-skill\ndescription: >\n  first line\n  second line\nlicense: MIT\n---\n\n# Demo Skill\n\nBody.\n";
+    const f = util.ParseFrontText(text, 100);
     Assert(f.ok);
     AssertEq(f.name, "demo-skill");
     AssertEq(f.description, "first line second line");
     AssertEq(f.license, "MIT");
     AssertEq(f.title, "Demo Skill");
-    let inline = util.ParseFrontText("---\nname: x\ndescription: \"quoted: text\"\n---\n", 20);
+    const inline = util.ParseFrontText("---\nname: x\ndescription: \"quoted: text\"\n---\n", 20);
     Assert(inline.ok);
     AssertEq(inline.description, "quoted: text");
     AssertEq(util.IsValidName("demo-skill"), "");
@@ -65,7 +65,7 @@ fn SortStringsUsesUtf8ByteOrder() {
     xs.Push("a/z.md");
     xs.Push("a-b.md");
     xs.Push("A.md");
-    let ys = util.SortedStrings(xs);
+    const ys = util.SortedStrings(xs);
     AssertEq(ys.Get(0), "A.md");
     AssertEq(ys.Get(1), "a-b.md");
     AssertEq(ys.Get(2), "a/z.md");

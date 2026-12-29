@@ -12,7 +12,7 @@
 
 ## 快速开始
 
-环境：PowerShell 7.5+（`pwsh`）；CLI 核心用 Wang 实现（`src/*.wang`），需要当前 Wang Release 编译器（`WANG_EXE`、兄弟目录 `../wang/target/release/wang` 或 PATH，自动发现）。
+环境：PowerShell 7.5+（`pwsh`）；CLI 核心用 Wang 实现（`src/*.wang`），需要当前 Wang Release 编译器（`WANG_EXE`、WANG 或全局 PATH，自动发现）。
 
 ```powershell
 # 查看模块与技能

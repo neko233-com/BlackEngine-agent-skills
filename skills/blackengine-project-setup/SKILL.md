@@ -93,7 +93,7 @@ build/                    生成物，不入库
 ## 5. 工具链与版本
 
 - **pwsh 7.7+**（Windows / macOS / Linux 一致；不切到 `powershell.exe` 或 `cmd`）。
-- **Wang 编译器**：由 `scripts/guard.ps1` 的 `Get-Wang` 解析（`WANG_EXE` 或兄弟仓 `../wang/target/release/wang[.exe]`）。不要按 PATH 或 debug 目录另选编译器。
+- **Wang 编译器**：由 `scripts/guard.ps1` 的 `Get-Wang` 解析（`WANG_EXE` 或全局 PATH）。
 - 编辑器 GUI 依赖 `wang-gui`，通过 `editor/wang.toml` 的 Git 标签 + `editor/wang.lock` 锁定；缺缓存时运行 `pwsh -NoProfile -File tools/prepare-gui.ps1`。
 - 首次直接用模板跑 `Test` 若缺依赖，按报错补齐（不要伪造通过）。
 

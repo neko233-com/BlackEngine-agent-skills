@@ -23,7 +23,7 @@ Update options:
 Wrapper-level:
   ensure                             fetch + ff-only update of this module checkout (clean main only)
   --offline / --no-pull              skip automatic ensure before update/check
-  --wang <path>                      explicit Wang compiler (default: WANG_EXE, ../wang/target/release, PATH)
+  --wang <path>                      explicit Wang compiler (default: WANG_EXE, WANG, global PATH)
 #>
 [CmdletBinding()]
 param(
@@ -46,26 +46,13 @@ function Fail-Json([string]$Action, [string]$Message, [int]$Code = 1) {
 
 # --- locate Wang compiler -----------------------------------------------------
 function Find-Wang([string]$Explicit) {
-    $names = if ($IsWindows) { @('wang.exe') } else { @('wang') }
-    $candidates = @()
-    if ($Explicit) { $candidates += $Explicit }
-    if ($env:WANG_EXE) { $candidates += $env:WANG_EXE }
-    if ($env:WANG) { $candidates += $env:WANG }
-    $bases = @(
-        (Join-Path $moduleRoot '../wang/target/release'),
-        (Join-Path $moduleRoot '../../wang/target/release'),
-        (Join-Path $moduleRoot '../BlackEngine/../wang/target/release')
-    )
-    foreach ($b in $bases) {
-        foreach ($n in $names) { $candidates += (Join-Path $b $n) }
+    foreach ($pin in @($Explicit, $env:WANG_EXE, $env:WANG)) {
+        if (!$pin) { continue }
+        if (!(Test-Path -LiteralPath $pin -PathType Leaf)) { throw "Invalid Wang compiler path: $pin" }
+        return (Get-Item -LiteralPath $pin).FullName
     }
-    foreach ($c in $candidates) {
-        if ($c -and (Test-Path -LiteralPath $c -PathType Leaf)) { return (Get-Item -LiteralPath $c).FullName }
-    }
-    foreach ($n in $names) {
-        $cmd = Get-Command $n -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-        if ($cmd) { return $cmd.Source }
-    }
+    $cmd = Get-Command wang -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($cmd) { return $cmd.Source }
     return $null
 }
 
